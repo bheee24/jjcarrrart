@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel – Drag & Drop</title>
+  <link rel="stylesheet" href="assets/css/main.min.css">
+  <style>
+    body { background: #111; color: white; padding: 40px; font-family: sans-serif; }
+
+    form {
+      background: #222;
+      padding: 15px;
+      border: 1px solid #555;
+      margin-bottom: 30px;
+    }
+    input.form-control {
+      background-color: #222 !important;
+      color: white !important;
+      border: 1px solid #555 !important;
+    }
+    input.form-control::placeholder { color: #aaa !important; }
+
+    button.btn-light {
+      background-color: #444 !important;
+      color: white !important;
+      border: 1px solid #666 !important;
+    }
+    button.btn-light:hover { background-color: #666 !important; }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .card-wrapper {
+      flex: 1 1 250px;
+      cursor: grab;
+    }
+
+    .card {
+      border: 1px solid #555;
+      background: #222;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .card img { width: 80px; border: 1px solid #555; }
+    .card input { margin-bottom: 5px; width: 120px; }
+    .card button { margin-right: 5px; }
+
+    .dragging {
+      opacity: 0.5;
+      border: 2px dashed #fff;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  if (prompt("Enter Admin Password") !== "admin123") {
+    location.href = "index.html";
+  }
+</script>
+
+<h2>Admin – Manage Art (Drag & Drop)</h2>
+
+<form id="form">
+  <input id="name" class="form-control mb-2" placeholder="Artwork Name" required>
+  <input id="price" class="form-control mb-2" placeholder="Price" required>
+  <input id="image" type="file" class="form-control mb-2" accept="image/*">
+  <button type="submit" class="btn btn-light">Add Artwork</button>
+</form>
+
+<hr>
+
+<div class="cards-container" id="cardsContainer"></div>
+
+<script>
+const form = document.getElementById("form");
+const nameInput = document.getElementById("name");
+const priceInput = document.getElementById("price");
+const imageInput = document.getElementById("image");
+const cardsContainer = document.getElementById("cardsContainer");
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+// Save products and re-render
+function saveProducts() {
+  localStorage.setItem("products", JSON.stringify(products));
+  renderCards();
+}
+
+// Drag & Drop helpers
+let dragIndex = null;
+
+function enableDragDrop() {
+  const wrappers = document.querySelectorAll(".card-wrapper");
+  wrappers.forEach((wrapper, i) => {
+    wrapper.setAttribute("draggable", true);
+
+    wrapper.ondragstart = () => {
+      dragIndex = i;
+      wrapper.classList.add("dragging");
+    };
+
+    wrapper.ondragend = () => {
+      wrapper.classList.remove("dragging");
+    };
+
+    wrapper.ondragover = e => e.preventDefault();
+
+    wrapper.ondrop = () => {
+      const droppedIndex = i;
+      if (dragIndex === null || dragIndex === droppedIndex) return;
+
+      const movedItem = products.splice(dragIndex, 1)[0];
+      products.splice(droppedIndex, 0, movedItem);
+      dragIndex = null;
+      saveProducts();
+    };
+  });
+}
+
+// Render editable product cards
+function renderCards() {
+  cardsContainer.innerHTML = "";
+  products.forEach((p, index) => {
+    const wrapper = document.createElement("div");
+    wrapper.classList.add("card-wrapper");
+
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+      <img src="${p.image}" alt="Artwork ${index}">
+      <div>
+        <input type="text" class="edit-name form-control" value="${p.name}">
+        <input type="number" class="edit-price form-control" value="${p.price}">
+        <input type="file" class="edit-image form-control" accept="image/*">
+        <button class="btn btn-sm btn-light save-btn">Save</button>
+        <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+      </div>
+    `;
+
+    const imageInputField = card.querySelector(".edit-image");
+    const imgTag = card.querySelector("img");
+
+    imageInputField.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { imgTag.src = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    card.querySelector(".save-btn").addEventListener("click", () => {
+      const newName = card.querySelector(".edit-name").value;
+      const newPrice = card.querySelector(".edit-price").value;
+      const fileInput = card.querySelector(".edit-image");
+
+      if (fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          products[index] = { name: newName, price: newPrice, image: reader.result };
+          saveProducts();
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        products[index] = { name: newName, price: newPrice, image: imgTag.src };
+        saveProducts();
+      }
+    });
+
+    card.querySelector(".delete-btn").addEventListener("click", () => {
+      products.splice(index, 1);
+      saveProducts();
+    });
+
+    wrapper.appendChild(card);
+    cardsContainer.appendChild(wrapper);
+  });
+
+  enableDragDrop();
+}
+
+// Add new artwork
+form.onsubmit = e => {
+  e.preventDefault();
+  const file = imageInput.files[0];
+  if (!file) return alert("Please select an image!");
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    products.push({ name: nameInput.value, price: priceInput.value, image: reader.result });
+    form.reset();
+    saveProducts();
+  };
+  reader.readAsDataURL(file);
+};
+
+// Initial render
+renderCards();
+</script>
+
+</body>
+</html>

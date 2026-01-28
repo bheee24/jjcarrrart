@@ -69,119 +69,10 @@ Original Artworks Crafted to Inspire & Elevate Spaces.
     <h2 class="text-center text-white mb-5">Art For Sale</h2>
 
     <!-- 👇 THIS IS THE KEY -->
-    <div class="centered-grid">
-      <div class="row">
+   <div class="row" id="artGrid">
+  <!-- Products will be injected by JavaScript -->
+</div>
 
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536255_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Abstract Motion</h6>
-              <p class="mb-1">$350</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536254_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Golden Silence</h6>
-              <p class="mb-1">$420</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ADD MORE ART ITEMS -->
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536253_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Abstract Motion</h6>
-              <p class="mb-1">$350</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536252_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Golden Silence</h6>
-              <p class="mb-1">$420</p>
-            </div>
-          </div>
-        </div>
-         <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536258_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Abstract Motion</h6>
-              <p class="mb-1">$350</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536251_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Golden Silence</h6>
-              <p class="mb-1">$420</p>
-            </div>
-          </div>
-        </div>
-         <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536250_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Abstract Motion</h6>
-              <p class="mb-1">$350</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536249_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Golden Silence</h6>
-              <p class="mb-1">$420</p>
-            </div>
-          </div>
-        </div> <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536248_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Abstract Motion</h6>
-              <p class="mb-1">$350</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ART ITEM -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-          <div class="card bg-dark text-white border-0 h-100 text-center">
-            <img src="./assets/img/photo_5166164123547536254_y.jpg" class="card-img-top" alt="Artwork">
-            <div class="card-body">
-              <h6 class="mb-1">Golden Silence</h6>
-              <p class="mb-1">$420</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
 </section>
 <!-- END ART SALES SECTION -->
     </main>
@@ -223,6 +114,53 @@ Original Artworks Crafted to Inspire & Elevate Spaces.
         <!--/.container-->
     </footer>
     <script src="assets/js/main.min.js"></script>
+    <script>
+  // Default products (first time only)
+  const defaultProducts = [
+    {
+      name: "Abstract Motion",
+      price: 350,
+      image: "./assets/img/photo_5166164123547536255_y.jpg"
+    },
+    {
+      name: "Golden Silence",
+      price: 420,
+      image: "./assets/img/photo_5166164123547536254_y.jpg"
+    }
+  ];
+
+  // Load products from localStorage (admin controls this)
+  let products = JSON.parse(localStorage.getItem("products")) || defaultProducts;
+
+  // Save default only once
+  if (!localStorage.getItem("products")) {
+    localStorage.setItem("products", JSON.stringify(products));
+  }
+
+  const artGrid = document.getElementById("artGrid");
+
+  function renderProducts() {
+    artGrid.innerHTML = "";
+
+    products.forEach(product => {
+      artGrid.innerHTML += `
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+          <div class="card bg-dark text-white border-0 h-100 text-center">
+            <img src="${product.image}" class="card-img-top">
+            <div class="card-body">
+              <h6 class="mb-1">${product.name}</h6>
+              <p class="mb-1">$${product.price}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  renderProducts();
+</script>
+
+
 </body>
 
 </html>
